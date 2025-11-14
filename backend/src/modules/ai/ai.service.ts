@@ -50,7 +50,7 @@ export class AiService {
       max_tokens: 500
     })
 
-    const assistantMessage = response.choices[0].message.content
+    const assistantMessage = response.choices[0].message.content || ''
 
     // 保存助手回复
     await this.saveMessage({
@@ -79,8 +79,10 @@ export class AiService {
 
   async transcribeAudio(audioBuffer: Buffer): Promise<string> {
     // 使用Whisper API进行语音识别
+    const uint8Array = new Uint8Array(audioBuffer)
+    const file = new File([uint8Array], 'audio.wav', { type: 'audio/wav' })
     const response = await this.openai.audio.transcriptions.create({
-      file: audioBuffer,
+      file: file,
       model: 'whisper-1'
     })
 

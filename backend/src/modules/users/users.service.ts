@@ -28,7 +28,7 @@ export class UsersService {
     return this.usersRepository.findOne({ where: { email } })
   }
 
-  async update(id: string, updateUserDto: Partial<CreateUserDto>): Promise<User> {
+  async update(id: string, updateUserDto: Partial<CreateUserDto>): Promise<User | null> {
     await this.usersRepository.update(id, updateUserDto)
     return this.usersRepository.findOne({ where: { id } })
   }

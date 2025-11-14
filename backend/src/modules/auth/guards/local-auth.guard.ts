@@ -5,7 +5,6 @@ import { AuthGuard } from '@nestjs/passport'
 export class LocalAuthGuard extends AuthGuard('local') {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const result = (await super.canActivate(context)) as boolean
-    await super.logIn(context)
     return result
   }
 }

@@ -20,15 +20,15 @@ import { AiModule } from './modules/ai/ai.module'
       envFilePath: ['.env.local', '.env']
     }),
     
-    // 数据库配置
+    // 数据库配置 - 使用PostgreSQL
     TypeOrmModule.forRootAsync({
       useFactory: () => ({
         type: 'postgres',
         host: process.env.DB_HOST || 'localhost',
-        port: parseInt(process.env.DB_PORT) || 5432,
+        port: parseInt(process.env.DB_PORT || '5432'),
         username: process.env.DB_USERNAME || 'postgres',
         password: process.env.DB_PASSWORD || 'password',
-        database: process.env.DB_NAME || 'ai_words',
+        database: process.env.DB_NAME || 'ai_vocabulary',
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: process.env.NODE_ENV !== 'production',
         logging: process.env.NODE_ENV !== 'production'
@@ -39,7 +39,7 @@ import { AiModule } from './modules/ai/ai.module'
     BullModule.forRoot({
       redis: {
         host: process.env.REDIS_HOST || 'localhost',
-        port: parseInt(process.env.REDIS_PORT) || 6379,
+        port: parseInt(process.env.REDIS_PORT || '6379'),
         password: process.env.REDIS_PASSWORD
       }
     }),

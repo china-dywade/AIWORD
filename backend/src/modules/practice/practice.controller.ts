@@ -28,7 +28,7 @@ export class PracticeController {
   @UseInterceptors(FileInterceptor('audio'))
   async createPronunciationScore(
     @Request() req,
-    @UploadedFile() audio: Express.Multer.File,
+    @UploadedFile() audio: any,
     @Body() data: { wordId: string }
   ) {
     // TODO: 实现音频文件上传和语音识别
